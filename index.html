@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ControlGas | Proyecto Integrador T4</title>
+<meta name="description" content="Proyecto académico sobre control del flujo de gas en pozos productores, chokes y predicción de caudal.">
+<style>
+:root{--navy:#082b4c;--blue:#0879bd;--cyan:#37b7e8;--ink:#17334a;--muted:#526a7b;--pale:#edf5fa;--white:#fff}
+*{box-sizing:border-box;scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f3f7fa;line-height:1.62}
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:5;box-shadow:0 3px 16px #00192d55}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 22px;gap:18px}
+.brand{font-size:1.55rem;font-weight:800;letter-spacing:.3px;white-space:nowrap}.brand span{color:#53c5f3}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:white;text-decoration:none;padding:9px 12px;border-radius:7px;font-size:.93rem}nav a:hover{background:#126da7}
+.hero{min-height:390px;background:linear-gradient(90deg,#052747d9,#05274735),url('img/planta-gas.svg') center/cover;display:flex;align-items:center;color:white}
+.hero-inner{max-width:1200px;width:100%;margin:auto;padding:65px 28px}.hero h1{font-size:clamp(2.5rem,6vw,4.8rem);line-height:1.05;margin:0 0 12px}.hero p{font-size:clamp(1.15rem,2.3vw,1.8rem);max-width:690px;margin:0}.tag{display:inline-block;margin-top:24px;padding:8px 14px;border:1px solid #a9e6ff;border-radius:30px;background:#07385f99}
+.wrap{max-width:1200px;margin:30px auto;padding:0 22px}.intro{display:grid;grid-template-columns:1.25fr .75fr;gap:22px}
+.panel{background:white;border:1px solid #d7e3ec;border-radius:13px;overflow:hidden;box-shadow:0 5px 18px #17334a0d;margin-bottom:22px}
+.panel h2{margin:0;background:var(--navy);color:white;padding:12px 18px;font-size:1.22rem}.content{padding:20px}
+h2.section{color:var(--navy);font-size:1.8rem;margin:48px 0 16px;border-left:6px solid var(--cyan);padding-left:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.two img{width:100%;border-radius:10px;background:#eaf2f8;display:block}.two p{margin-top:0}
+ul{padding-left:22px}.pill{display:inline-block;background:#e5f5fc;color:#075b8c;border-radius:20px;padding:4px 10px;font-size:.85rem;font-weight:bold}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid #d7e3ec;border-radius:12px;padding:18px}.card h3{margin:4px 0 8px;color:#075b8c}
+table{width:100%;border-collapse:collapse;background:white}th,td{padding:12px;border:1px solid #cfdae3;text-align:left}th{background:#e8f2f8;color:#123b5a}
+.chart{padding:16px;background:#fff;border:1px solid #d7e3ec;border-radius:12px}.bars{height:270px;display:flex;align-items:end;gap:24px;padding:22px 24px 38px;border-left:2px solid #668196;border-bottom:2px solid #668196;background:repeating-linear-gradient(to top,#fff 0,#fff 52px,#e8eef3 53px)}
+.barcol{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}.bar{width:min(76px,80%);background:linear-gradient(#35a9e3,#0866a7);border-radius:7px 7px 0 0;min-height:8px}.barcol b{font-size:.88rem}.barcol small{font-size:.8rem;text-align:center}
+.note{font-size:.9rem;color:var(--muted);margin:12px 0 0}.callout{border-left:4px solid var(--cyan);background:#edf8fd;padding:14px 17px;border-radius:0 9px 9px 0}
+footer{background:#06233e;color:#d9eaf5;margin-top:55px;padding:30px 22px}footer .foot{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:25px}footer a{color:#8cdbff}
+.top{display:block;text-align:right;margin-top:14px;color:#0879bd;text-decoration:none;font-weight:bold}
+@media(max-width:800px){.nav{display:block}.brand{margin-bottom:8px}nav{gap:2px}nav a{font-size:.82rem;padding:7px}.intro,.two,.cards,footer .foot{grid-template-columns:1fr}.hero{min-height:330px}.wrap{padding:0 14px}.bars{gap:8px;padding-left:10px;padding-right:10px}}
+</style></head>
+<body id="arriba">
+<header><div class="nav"><div class="brand">◉ Control<span>Gas</span></div>
+<nav><a href="#inicio">Inicio</a><a href="#chokes">Chokes y control</a><a href="#variables">Variables</a><a href="#prediccion">Tecnologías</a><a href="#resultados">Resultados</a><a href="#fuentes">Fuentes</a></nav></div></header>
+<section class="hero" id="inicio"><div class="hero-inner"><h1>ControlGas</h1><p>Control y regulación del flujo de gas en pozos productores</p><span class="tag">Proyecto Integrador · Equipo T4</span></div></section>
+<main class="wrap">
+<div class="intro">
+<section class="panel"><h2>Bienvenida</h2><div class="content"><p>Este sitio presenta conceptos y resultados relacionados con el control del flujo de gas en pozos productores. Se explica la función del <strong>choke</strong>, las variables de operación y el uso de modelos de aprendizaje automático para estimar el caudal de gas.</p><p>El propósito es mostrar cómo la regulación del flujo y una estimación adecuada del caudal pueden apoyar el análisis de la producción.</p></div></section>
+<section class="panel"><h2>Contenido del sitio</h2><div class="content"><ul><li>Función del choke en cabeza de pozo.</li><li>Variables que intervienen en la operación.</li><li>Modelos para predecir el caudal.</li><li>Comparación de resultados y limitaciones.</li></ul></div></section>
+</div>
+
+<h2 class="section" id="chokes">Chokes y control del flujo</h2>
+<section class="panel"><div class="content two"><div><span class="pill">Regulación en cabeza de pozo</span><h3>¿Qué es un choke?</h3><p>El choke o estrangulador es un dispositivo instalado en el sistema de producción que permite restringir y regular el paso del gas mediante un orificio de flujo. Al modificar su apertura se cambia la restricción impuesta al fluido y se puede ajustar el caudal producido.</p><p>Su operación debe analizarse junto con las condiciones de presión, temperatura y comportamiento del pozo. La selección y ajuste no deben basarse en una sola variable.</p></div><img src="img/choke-esquema.svg" alt="Esquema ilustrativo de un choke con entrada y salida de gas"></div></section>
+
+<h2 class="section" id="variables">Variables de operación</h2>
+<div class="cards">
+<div class="card"><h3>Presión</h3><p>La presión disponible antes y después del estrangulador influye en la expansión del gas y en el caudal que atraviesa el choke.</p></div>
+<div class="card"><h3>Temperatura</h3><p>La temperatura forma parte de las condiciones del fluido y debe considerarse al analizar su comportamiento durante la producción.</p></div>
+<div class="card"><h3>Apertura del choke</h3><p>El tamaño efectivo del paso determina la restricción al flujo. Un cambio de apertura modifica las condiciones de producción.</p></div>
+</div>
+<div class="callout"><strong>Importante:</strong> las variables deben interpretarse en conjunto y dentro de los límites operativos definidos para cada instalación. Este sitio no establece valores universales de presión, temperatura ni apertura.</div>
+
+<h2 class="section" id="prediccion">Tecnologías y predicción del caudal</h2>
+<section class="panel"><div class="content two"><img src="img/prediccion-ia.svg" alt="Ilustración conceptual de inteligencia artificial y análisis de datos"><div><h3>Modelos híbridos de aprendizaje automático</h3><p>La predicción del caudal puede apoyarse en modelos que relacionan datos de operación con el flujo de gas a través de chokes. En el artículo de Abad et al. (2022), disponible gratuitamente como manuscrito aceptado en el repositorio de la University of Central Lancashire, se comparan cuatro modelos híbridos aplicados a datos de campos de gas-condensado. También se incorpora un estudio de acceso abierto de Akbari et al. (2025) sobre predicción de parámetros de desempeño y optimización del flujo a través del choke.</p><p>Los resultados permiten comparar el error de predicción en el conjunto de datos analizado. No significan que el mismo desempeño esté garantizado para cualquier pozo.</p></div></div></section>
+
+<h2 class="section" id="resultados">Resultados de predicción</h2>
+<section class="panel"><h2>Comparación del error RMSE por modelo</h2><div class="content">
+<p>El RMSE (raíz del error cuadrático medio) mide la magnitud del error de predicción; un valor menor indica menor error en el conjunto evaluado.</p>
+<div class="chart" role="img" aria-label="Gráfica de barras de RMSE: MELM-PSO 2.8639, MELM-GA 4.0879, LSSVM-PSO 5.4835, LSSVM-GA 5.7094 Mscf por día">
+<div class="bars">
+<div class="barcol"><b>2.8639</b><div class="bar" style="height:40%"></div><small>MELM-PSO</small></div>
+<div class="barcol"><b>4.0879</b><div class="bar" style="height:57%"></div><small>MELM-GA</small></div>
+<div class="barcol"><b>5.4835</b><div class="bar" style="height:77%"></div><small>LSSVM-PSO</small></div>
+<div class="barcol"><b>5.7094</b><div class="bar" style="height:80%"></div><small>LSSVM-GA</small></div>
+</div><p class="note">Unidad: Mscf/Day (miles de pies cúbicos estándar por día). Fuente: elaboración propia con datos de Abad et al. (2022), tabla 10, conjunto total de 1,009 registros.</p></div>
+<div style="overflow-x:auto;margin-top:18px"><table><thead><tr><th>Modelo</th><th>RMSE (Mscf/Day)</th><th>R² (sin unidad)</th></tr></thead><tbody>
+<tr><td>MELM-PSO</td><td>2.8639</td><td>0.9778</td></tr><tr><td>MELM-GA</td><td>4.0879</td><td>0.9693</td></tr><tr><td>LSSVM-PSO</td><td>5.4835</td><td>0.9534</td></tr><tr><td>LSSVM-GA</td><td>5.7094</td><td>0.9484</td></tr>
+</tbody></table></div>
+<div class="callout" style="margin-top:18px"><strong>Interpretación:</strong> MELM-PSO obtuvo el menor error de predicción del caudal de gas, con 2.8639 Mscf/Day, mientras que LSSVM-GA presentó el mayor error, con 5.7094 Mscf/Day. Dentro de los datos estudiados, MELM-PSO estimó el caudal con mayor precisión relativa. Una mejor estimación puede apoyar el análisis y control de la producción a través del choke. Sin embargo, los datos proceden de campos de gas-condensado de Irán, por lo que el desempeño no debe generalizarse automáticamente a todos los pozos o condiciones operativas.</div>
+</div></section>
+
+
+<h2 class="section">Equipo T4</h2>
+<section class="panel"><div class="content"><div class="cards">
+<div class="card"><h3>Sánchez Díaz Limber</h3><p>Contenido técnico sobre el choke, variables de operación, control del flujo e integración de la gráfica RMSE.</p></div>
+<div class="card"><h3>Alvarado Sánchez Irving Alberto</h3><p>Coordinación, ficha editorial y mapa del sitio.</p></div>
+<div class="card"><h3>Cristian Alejandro Moreno Pérez</h3><p>Fuentes, datos y propuesta de gráfica.</p></div>
+<div class="card"><h3>Rodrigo Axel Carrascosa Sánchez</h3><p>Diseño visual, imágenes y recursos.</p></div>
+</div></div></section>
+
+<h2 class="section" id="fuentes">Fuentes y créditos</h2>
+<section class="panel"><div class="content"><ol>
+<li>Abad, A. R. B., Ghorbani, H., Mohamadian, N., Davoodi, S., Mehrad, M., Aghdam, S. K.-y., &amp; Nasriani, H. R. (2022). <em>Robust hybrid machine learning algorithms for gas flow rates prediction through wellhead chokes in gas condensate fields.</em> <em>Fuel, 308</em>, 121872. Manuscrito aceptado de acceso gratuito en Lancashire Online Knowledge. <a href="https://clok.uclan.ac.uk/39479/1/JFUE-D-21-01682_R3%20-%20accepted.pdf" target="_blank" rel="noopener">PDF gratuito del manuscrito</a>.</li>
+<li>Akbari, A., Ghazi, F., &amp; Kazemzadeh, Y. (2025). <em>Machine learning-based prediction of well performance parameters for wellhead choke flow optimization.</em> <em>Scientific Reports, 15</em>, 44182. <a href="https://doi.org/10.1038/s41598-025-27851-8" target="_blank" rel="noopener">https://doi.org/10.1038/s41598-025-27851-8</a>. <a href="https://www.nature.com/articles/s41598-025-27851-8" target="_blank" rel="noopener">Texto completo de acceso abierto</a>.</li>
+</ol>
+<p class="note">; .</p>
+</div></section>
+<footer><div class="foot"><div><strong>ControlGas · Proyecto Integrador T4</strong><p>Control y regulación del flujo de gas en pozos productores.</p></div><div><strong>Fuentes de consulta</strong><p>Artículos académicos de acceso abierto y manuscrito universitario.</p></div></div><div class="wrap" style="text-align:center;margin:10px auto 0;color:#a9c5d8">Equipo T4 · 2026</div></footer>
+</body></html>
