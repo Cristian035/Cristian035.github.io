@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420">
+<defs><radialGradient id="b"><stop stop-color="#1b91d0"/><stop offset="1" stop-color="#092a4d"/></radialGradient></defs>
+<rect width="700" height="420" rx="24" fill="url(#b)"/>
+<g stroke="#58c5f4" stroke-width="3" opacity=".7" fill="none">
+<path d="M350 210L120 80M350 210L580 70M350 210L100 330M350 210L600 330M350 210L350 45M350 210L350 380"/>
+<circle cx="120" cy="80" r="24"/><circle cx="580" cy="70" r="24"/><circle cx="100" cy="330" r="24"/><circle cx="600" cy="330" r="24"/><circle cx="350" cy="45" r="24"/><circle cx="350" cy="380" r="24"/>
+</g>
+<rect x="245" y="105" width="210" height="210" rx="25" fill="#071d35" stroke="#8ce0ff" stroke-width="8"/>
+<text x="350" y="235" font-family="Arial" font-size="84" font-weight="bold" fill="#8ce0ff" text-anchor="middle">IA</text>
+</svg>

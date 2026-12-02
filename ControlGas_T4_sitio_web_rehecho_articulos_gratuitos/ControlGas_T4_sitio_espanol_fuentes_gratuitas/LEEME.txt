@@ -1,0 +1,15 @@
+CONTROLGAS - PROYECTO INTEGRADOR T4
+
+Esta versión reconstruye el contenido técnico a partir de tres artículos científicos de acceso abierto. Se eliminaron los resultados y referencias del contenido anterior que dependían del artículo de Abad et al. (2022).
+
+FUENTES UTILIZADAS
+1. Barjouei et al. (2021), Springer Open Access, CC BY 4.0.
+2. Kargarpour (2019), Springer Open Access, CC BY 4.0.
+3. Nasriani et al. (2019), Energies/MDPI Open Access, CC BY.
+
+Los DOI, páginas de texto completo y PDF gratuitos están en la sección “Fuentes científicas de acceso abierto” de index.html.
+
+DATOS Y GRÁFICAS
+La gráfica web de predicción de caudal líquido utiliza los valores publicados por Barjouei et al. (2021). La tabla de validación de flujo subcrítico utiliza la tabla 3 de Nasriani et al. (2019). El archivo Excel adjunto fue reemplazado por hojas con esos valores y su procedencia. No se presentan como experimentos propios del Equipo T4.
+
+Para visualizar el sitio: extrae el ZIP y abre index.html en un navegador.
