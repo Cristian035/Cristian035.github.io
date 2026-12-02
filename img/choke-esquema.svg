@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
+<defs><linearGradient id="m" x2="0" y2="1"><stop stop-color="#e5edf3"/><stop offset=".5" stop-color="#8298a8"/><stop offset="1" stop-color="#344d60"/></linearGradient></defs>
+<rect width="900" height="520" rx="28" fill="#eaf2f8"/>
+<path d="M70 265H830" stroke="#1b567e" stroke-width="80" stroke-linecap="round"/>
+<path d="M70 265H830" stroke="#5bb8e7" stroke-width="34" stroke-linecap="round"/>
+<g fill="url(#m)" stroke="#263f52" stroke-width="12">
+ <rect x="330" y="160" width="240" height="210" rx="24"/>
+ <path d="M390 160V95h120v65M420 95V65h60v30"/>
+ <path d="M355 370v55h190v-55"/>
+ <circle cx="450" cy="125" r="62"/>
+</g>
+<g stroke="#263f52" stroke-width="14" stroke-linecap="round"><path d="M450 125V25M450 25H575M575 25v35M450 25H325M325 25v35"/></g>
+<g fill="#0a4773"><path d="M160 235l45 30-45 30zM700 235l45 30-45 30z"/></g>
+<g font-family="Arial" font-size="26" font-weight="bold" fill="#17364d">
+ <text x="65" y="150">Entrada de gas</text><text x="640" y="150">Salida regulada</text>
+ <text x="450" y="475" text-anchor="middle">Estrangulador (choke)</text>
+</g>
+</svg>

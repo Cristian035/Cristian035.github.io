@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ControlGas | Proyecto Integrador T4</title>
+<meta name="description" content="Proyecto académico sobre chokes de cabeza de pozo, flujo crítico y subcrítico, correlaciones y predicción del caudal con fuentes científicas de acceso abierto.">
+<style>
+:root{--navy:#082b4c;--blue:#0879bd;--cyan:#37b7e8;--ink:#17334a;--muted:#526a7b;--pale:#edf5fa;--white:#fff}
+*{box-sizing:border-box;scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f3f7fa;line-height:1.62}
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:5;box-shadow:0 3px 16px #00192d55}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 22px;gap:18px}
+.brand{font-size:1.55rem;font-weight:800;letter-spacing:.3px;white-space:nowrap}.brand span{color:#53c5f3}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:white;text-decoration:none;padding:9px 12px;border-radius:7px;font-size:.93rem}nav a:hover{background:#126da7}
+.hero{min-height:390px;background:linear-gradient(90deg,#052747d9,#05274735),url('img/planta-gas.svg') center/cover;display:flex;align-items:center;color:white}
+.hero-inner{max-width:1200px;width:100%;margin:auto;padding:65px 28px}.hero h1{font-size:clamp(2.5rem,6vw,4.8rem);line-height:1.05;margin:0 0 12px}.hero p{font-size:clamp(1.15rem,2.3vw,1.8rem);max-width:690px;margin:0}.tag{display:inline-block;margin-top:24px;padding:8px 14px;border:1px solid #a9e6ff;border-radius:30px;background:#07385f99}
+.wrap{max-width:1200px;margin:30px auto;padding:0 22px}.intro{display:grid;grid-template-columns:1.25fr .75fr;gap:22px}
+.panel{background:white;border:1px solid #d7e3ec;border-radius:13px;overflow:hidden;box-shadow:0 5px 18px #17334a0d;margin-bottom:22px}
+.panel h2{margin:0;background:var(--navy);color:white;padding:12px 18px;font-size:1.22rem}.content{padding:20px}
+h2.section{color:var(--navy);font-size:1.8rem;margin:48px 0 16px;border-left:6px solid var(--cyan);padding-left:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.two img{width:100%;border-radius:10px;background:#eaf2f8;display:block}.two p{margin-top:0}
+ul{padding-left:22px}.pill{display:inline-block;background:#e5f5fc;color:#075b8c;border-radius:20px;padding:4px 10px;font-size:.85rem;font-weight:bold}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid #d7e3ec;border-radius:12px;padding:18px}.card h3{margin:4px 0 8px;color:#075b8c}
+table{width:100%;border-collapse:collapse;background:white}th,td{padding:12px;border:1px solid #cfdae3;text-align:left}th{background:#e8f2f8;color:#123b5a}
+.chart{padding:16px;background:#fff;border:1px solid #d7e3ec;border-radius:12px}.bars{height:270px;display:flex;align-items:end;gap:24px;padding:22px 24px 38px;border-left:2px solid #668196;border-bottom:2px solid #668196;background:repeating-linear-gradient(to top,#fff 0,#fff 52px,#e8eef3 53px)}
+.barcol{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}.bar{width:min(76px,80%);background:linear-gradient(#35a9e3,#0866a7);border-radius:7px 7px 0 0;min-height:8px}.barcol b{font-size:.88rem}.barcol small{font-size:.8rem;text-align:center}
+.note{font-size:.9rem;color:var(--muted);margin:12px 0 0}.callout{border-left:4px solid var(--cyan);background:#edf8fd;padding:14px 17px;border-radius:0 9px 9px 0}
+footer{background:#06233e;color:#d9eaf5;margin-top:55px;padding:30px 22px}footer .foot{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:25px}footer a{color:#8cdbff}
+.top{display:block;text-align:right;margin-top:14px;color:#0879bd;text-decoration:none;font-weight:bold}
+@media(max-width:800px){.nav{display:block}.brand{margin-bottom:8px}nav{gap:2px}nav a{font-size:.82rem;padding:7px}.intro,.two,.cards,footer .foot{grid-template-columns:1fr}.hero{min-height:330px}.wrap{padding:0 14px}.bars{gap:8px;padding-left:10px;padding-right:10px}}
+
+.ref{overflow-wrap:anywhere}.source{padding:16px 0;border-bottom:1px solid #d7e3ec}.source:last-child{border:0}.source h3{margin:0 0 8px;color:#075b8c}.source a{color:#0879bd}.mini{font-size:.9rem;color:var(--muted)}.chart-title{font-weight:bold;color:var(--navy);margin:0 0 10px}
+</style></head>
+<body id="arriba">
+<header><div class="nav"><div class="brand">◉ Control<span>Gas</span></div>
+<nav><a href="#inicio">Inicio</a><a href="#chokes">Chokes</a><a href="#regimenes">Regímenes</a><a href="#variables">Variables</a><a href="#prediccion">Predicción</a><a href="#resultados">Resultados</a><a href="#fuentes">Fuentes</a></nav></div></header>
+<section class="hero" id="inicio"><div class="hero-inner"><h1>ControlGas</h1><p>Control y estimación del flujo a través de chokes de cabeza de pozo</p><span class="tag">Proyecto Integrador · Equipo T4 · Fuentes de acceso abierto</span></div></section>
+<main class="wrap">
+<div class="intro">
+<section class="panel"><h2>Propósito del sitio</h2><div class="content"><p>Este sitio explica el uso de chokes en pozos productores y presenta investigaciones abiertas sobre el comportamiento del flujo, las correlaciones para estimar caudales y los modelos de aprendizaje automático.</p><p>El contenido técnico se reconstruyó a partir de tres artículos científicos cuyo texto completo y PDF pueden consultarse gratuitamente. Las citas aparecen junto a las afirmaciones y los resultados que respaldan.</p></div></section>
+<section class="panel"><h2>Alcance</h2><div class="content"><ul><li>Función y tipos de choke.</li><li>Flujo crítico y subcrítico.</li><li>Variables que intervienen en las correlaciones.</li><li>Predicción del caudal mediante modelos empíricos y aprendizaje automático.</li><li>Resultados publicados y límites de aplicación.</li></ul></div></section>
+</div>
+
+<h2 class="section" id="chokes">Chokes de cabeza de pozo</h2>
+<section class="panel"><div class="content two"><div><span class="pill">Regulación de producción</span><h3>¿Qué es y para qué se utiliza?</h3><p>El choke de cabeza de pozo es un dispositivo utilizado en la producción multifásica de petróleo y gas. Nasriani et al. (2019, sección 1) describen entre sus funciones regular la producción y mantener la presión de cabeza dentro de niveles aceptables, proteger las instalaciones superficiales frente al flujo intermitente (*slugging*), reducir riesgos asociados con una caída excesiva de presión y favorecer una producción estable.</p><p>El artículo distingue chokes fijos y ajustables. En los ajustables se modifica la abertura para cambiar el flujo y la presión de cabeza; en los fijos, la abertura permanece constante (Nasriani et al., 2019, sección 1).</p></div><img src="img/choke-esquema.svg" alt="Esquema ilustrativo de un choke con entrada y salida de gas"></div></section>
+
+<h2 class="section" id="regimenes">Regímenes de flujo</h2>
+<div class="cards">
+<div class="card"><h3>Flujo crítico o sónico</h3><p>Se presenta cuando la velocidad del fluido en el choke alcanza o supera la velocidad del sonido. En esta condición, las perturbaciones de presión aguas abajo no se propagan hacia aguas arriba y el caudal depende de las condiciones de entrada (Nasriani et al., 2019, sección 1).</p></div>
+<div class="card"><h3>Flujo subcrítico o subsónico</h3><p>Cuando la velocidad es menor que la del sonido, las perturbaciones aguas abajo pueden propagarse hacia aguas arriba. Por ello, el caudal depende tanto de las condiciones de entrada como de las de salida y de la caída de presión (Nasriani et al., 2019, sección 1).</p></div>
+<div class="card"><h3>Criterio de referencia</h3><p>Nasriani et al. (2019) proponen utilizar como frontera práctica la razón entre presión aguas abajo y presión de cabeza: menor que 0.5 para flujo crítico y mayor que 0.5 para flujo subcrítico. Es un criterio presentado por ese estudio, no una constante universal para cualquier fluido o instalación.</p></div>
+</div>
+<div class="callout"><strong>Precaución:</strong> los regímenes y las correlaciones deben interpretarse dentro de las condiciones de operación y los rangos de datos de cada investigación. No se deben extrapolar automáticamente a cualquier pozo.</div>
+
+<h2 class="section" id="variables">Variables relacionadas con el caudal</h2>
+<section class="panel"><div class="content"><p>Los artículos analizados estudian variables diferentes según el tipo de fluido, el régimen y el objetivo del modelo. No existe una lista única que se aplique sin distinción a todos los pozos.</p>
+<div class="cards">
+<div class="card"><h3>Caída de presión (ΔP)</h3><p>Kargarpour (2019, resumen y ecuaciones 8–11) muestra que, para flujo bifásico a través del choke, la tasa de flujo generalmente depende de la caída de presión entre la entrada y la salida, además de otros factores.</p></div>
+<div class="card"><h3>Tamaño del choke</h3><p>Nasriani et al. (2019, sección 1) señalan que la producción es sensible al tamaño de la abertura. En su correlación para flujo subcrítico, el tamaño del choke forma parte de las variables consideradas.</p></div>
+<div class="card"><h3>Relación líquido-gas</h3><p>Nasriani et al. (2019) incorporan la relación líquido-gas (LGR) en su correlación para estimar el caudal de gas. Barjouei et al. (2021) utilizan la relación gas-líquido (GLR) como entrada de su modelo de predicción de caudal líquido.</p></div>
+<div class="card"><h3>Presión de cabeza</h3><p>Barjouei et al. (2021, resumen) utilizan la presión de cabeza de pozo (Pwh) como una de las cuatro variables de entrada de sus modelos de predicción de caudal líquido.</p></div>
+<div class="card"><h3>Gravedad específica</h3><p>Barjouei et al. (2021, resumen) incluyen la gravedad específica del petróleo (γo) entre las variables utilizadas para estimar el caudal líquido.</p></div>
+<div class="card"><h3>Caudal y condiciones del pozo</h3><p>Kargarpour (2019, sección de conclusiones) advierte que el comportamiento también depende de las propiedades PVT y de las condiciones de flujo; por ello, no recomienda una sola fórmula para todos los escenarios bifásicos.</p></div>
+</div></div></section>
+
+<h2 class="section">Correlaciones para estimar caudal</h2>
+<section class="panel"><div class="content two"><img src="img/planta-gas.svg" alt="Ilustración conceptual de una instalación de producción de gas"><div><h3>Modelos empíricos y presión diferencial</h3><p>Kargarpour (2019, resumen) desarrolla una formulación tipo Gilbert que incorpora la diferencia de presión a través del choke y la valida con un banco de 399 datos de campo. El trabajo explica que las fórmulas que no incluyen esa diferencia pueden no representar los cambios de caudal asociados con la presión del separador.</p><p>El autor concluye que no puede derivarse una única fórmula de choke que cubra todos los rangos de PVT y regímenes bifásicos. Recomienda ajustar la formulación a las condiciones del campo y validarla con mediciones confiables (Kargarpour, 2019, sección “Conclusions and recommendations”).</p></div></div></section>
+
+<h2 class="section" id="prediccion">Aprendizaje automático y predicción</h2>
+<section class="panel"><div class="content two"><img src="img/prediccion-ia.svg" alt="Ilustración conceptual de inteligencia artificial y análisis de datos"><div><h3>Modelos para estimar el caudal líquido</h3><p>Barjouei et al. (2021) comparan cuatro algoritmos de aprendizaje automático —regresión por vectores de soporte (SVR), árbol de decisión (DT), bosque aleatorio (RF) y red neuronal artificial (ANN)— con una red neuronal profunda (DL).</p><p>El estudio utiliza 7,245 registros de diez pozos del campo Sorush, Irán, y cuatro variables de entrada: tamaño del choke (D64), presión de cabeza (Pwh), gravedad específica del petróleo (γo) y relación gas-líquido (GLR). La variable estimada es el caudal líquido (QL), no el caudal de gas (Barjouei et al., 2021, resumen y sección de metodología).</p></div></div></section>
+
+<h2 class="section" id="resultados">Resultados publicados en los artículos</h2>
+<section class="panel"><h2>1. Validación de una correlación para flujo subcrítico de gas</h2><div class="content"><p>Nasriani et al. (2019, tabla 3) validan su correlación con 32 datos adicionales de producción. La tabla compara el RMSE y el coeficiente R² de la nueva correlación con tres modelos existentes.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Modelo</th><th>RMSE</th><th>R²</th></tr></thead><tbody>
+<tr><td>Nueva correlación</td><td>6.65</td><td>0.92</td></tr><tr><td>Modelo 1 (Seidi)</td><td>9.41</td><td>0.85</td></tr><tr><td>Modelo 2 (HRN)</td><td>16.10</td><td>0.60</td></tr><tr><td>Modelo 3 (Osman)</td><td>17.20</td><td>0.44</td></tr>
+</tbody></table></div>
+<p class="note">Fuente: Nasriani et al. (2019), tabla 3, conjunto independiente de validación de 32 datos. El artículo presenta estos valores como medidas de error y ajuste de la predicción del caudal de gas; se reproducen sin cambiar sus cifras.</p>
+<div class="callout"><strong>Interpretación del equipo:</strong> dentro de la validación publicada, la nueva correlación obtuvo el RMSE más bajo y el R² más alto de los cuatro modelos comparados. Esto respalda su mejor desempeño relativo en esos 32 datos, pero no demuestra que sea la mejor correlación para cualquier campo.</div></div></section>
+
+<section class="panel"><h2>2. Predicción de caudal líquido con aprendizaje profundo</h2><div class="content"><p>Barjouei et al. (2021, resumen y sección de resultados) reportan para el subconjunto de prueba del campo Sorush un RMSE de 195.9 STB/día y R² = 0.9969 para el modelo de aprendizaje profundo. En la comparación de métodos empíricos, Pilehvari fue el mejor de los modelos tradicionales en el subconjunto de prueba, con RMSE de 1,522.6 STB/día y R² = 0.7012.</p>
+<div class="chart" role="img" aria-label="Comparación de RMSE para el caudal líquido en el conjunto de prueba: aprendizaje profundo 195.9 y modelo empírico Pilehvari 1522.6 STB por día"><p class="chart-title">RMSE en el subconjunto de prueba (STB/día)</p><div class="bars">
+<div class="barcol"><b>195.9</b><div class="bar" style="height:13%"></div><small>Aprendizaje profundo (DL)</small></div>
+<div class="barcol"><b>1,522.6</b><div class="bar" style="height:100%"></div><small>Empírico Pilehvari</small></div>
+</div><p class="note">Fuente: Barjouei et al. (2021), resumen y sección de resultados. La barra representa el RMSE reportado para la predicción de caudal líquido (QL) en el conjunto de prueba. Elaboración gráfica del equipo a partir de los valores publicados.</p></div>
+<div class="callout"><strong>Interpretación del equipo:</strong> para el conjunto de Sorush evaluado, el modelo DL reportó menor error que la correlación empírica Pilehvari. Los autores advierten que el modelo debe probarse y calibrarse con mediciones directas antes de aplicarlo a otros campos; los resultados no deben generalizarse sin validación.</div></div></section>
+
+<h2 class="section">Limitaciones y uso responsable</h2>
+<section class="panel"><div class="content"><ul>
+<li>Las correlaciones empíricas dependen del rango de variables y de los campos con los que fueron desarrolladas; Nasriani et al. (2019) advierten que extrapolarlas puede producir errores.</li>
+<li>Kargarpour (2019) señala que no existe una fórmula universal para todas las condiciones PVT y regímenes bifásicos.</li>
+<li>Los resultados de Barjouei et al. (2021) corresponden a datos del campo Sorush y a una tarea de predicción de caudal líquido; no deben presentarse como resultados de predicción de caudal de gas.</li>
+<li>Los valores de RMSE y R² incluidos son resultados de los artículos citados. No son mediciones ni experimentos realizados por el Equipo T4.</li>
+</ul></div></section>
+
+<h2 class="section">Equipo T4</h2>
+<section class="panel"><div class="content"><div class="cards">
+<div class="card"><h3>Sánchez Díaz Limber</h3><p>Contenido técnico sobre el choke, variables de operación y control del flujo.</p></div>
+<div class="card"><h3>Alvarado Sánchez Irving Alberto</h3><p>Coordinación, ficha editorial y estructura del sitio.</p></div>
+<div class="card"><h3>Cristian Alejandro Moreno Pérez</h3><p>Fuentes, trazabilidad bibliográfica y resultados.</p></div>
+<div class="card"><h3>Rodrigo Axel Carrascosa Sánchez</h3><p>Diseño visual, ilustraciones y recursos del sitio.</p></div>
+</div></div></section>
+
+<h2 class="section" id="fuentes">Fuentes científicas de acceso abierto</h2>
+<section class="panel"><div class="content">
+<p>Los tres artículos de esta lista están identificados por sus editoriales como publicaciones de acceso abierto. Cada enlace permite consultar el texto completo sin comprar el artículo. Los PDF se enlazan directamente cuando el editor ofrece descarga.</p>
+<div class="source"><h3>1. Barjouei et al. (2021) — Aprendizaje automático y predicción</h3><p>Barjouei, H. S., Ghorbani, H., Mohamadian, N., Wood, D. A., Davoodi, S., Moghadasi, J., &amp; Saberi, H. (2021). Prediction performance advantages of deep machine learning algorithms for two-phase flow rates through wellhead chokes. <em>Journal of Petroleum Exploration and Production Technology, 11</em>, 1233–1261.</p><p class="ref"><strong>DOI:</strong> <a href="https://doi.org/10.1007/s13202-021-01087-4" target="_blank" rel="noopener">https://doi.org/10.1007/s13202-021-01087-4</a><br><strong>Texto completo:</strong> <a href="https://link.springer.com/article/10.1007/s13202-021-01087-4" target="_blank" rel="noopener">Leer artículo en Springer (Open Access)</a><br><strong>PDF gratuito:</strong> <a href="https://link.springer.com/content/pdf/10.1007/s13202-021-01087-4.pdf" target="_blank" rel="noopener">Descargar PDF</a></p><p><strong>Uso en el sitio:</strong> tipos de algoritmos, variables de entrada, tamaño del conjunto de datos y resultados RMSE/R² para la predicción de caudal líquido (resumen, metodología y resultados). Licencia: Creative Commons Attribution 4.0 (CC BY 4.0).</p></div>
+<div class="source"><h3>2. Kargarpour (2019) — Estimación de caudal mediante fórmulas de choke</h3><p>Kargarpour, M. A. (2019). Oil and gas well rate estimation by choke formula: Semi-analytical approach. <em>Journal of Petroleum Exploration and Production Technology, 9</em>, 2375–2386.</p><p class="ref"><strong>DOI:</strong> <a href="https://doi.org/10.1007/s13202-019-0629-6" target="_blank" rel="noopener">https://doi.org/10.1007/s13202-019-0629-6</a><br><strong>Texto completo:</strong> <a href="https://link.springer.com/article/10.1007/s13202-019-0629-6" target="_blank" rel="noopener">Leer artículo en Springer (Open Access)</a><br><strong>PDF gratuito:</strong> <a href="https://link.springer.com/content/pdf/10.1007/s13202-019-0629-6.pdf" target="_blank" rel="noopener">Descargar PDF</a></p><p><strong>Uso en el sitio:</strong> relación entre caudal bifásico y caída de presión, desarrollo de fórmula de choke y límites de aplicación (resumen, metodología y conclusiones). Licencia: Creative Commons Attribution 4.0 (CC BY 4.0).</p></div>
+<div class="source"><h3>3. Nasriani et al. (2019) — Flujo subcrítico en pozos de gas-condensado</h3><p>Nasriani, H. R., Khan, K., Graham, T., Ndlovu, S., Nasriani, M., Mai, J., &amp; Rafiee, M. R. (2019). An investigation into sub-critical choke flow performance in high rate gas condensate wells. <em>Energies, 12</em>(20), 3992.</p><p class="ref"><strong>DOI:</strong> <a href="https://doi.org/10.3390/en12203992" target="_blank" rel="noopener">https://doi.org/10.3390/en12203992</a><br><strong>Texto completo:</strong> <a href="https://www.mdpi.com/1996-1073/12/20/3992" target="_blank" rel="noopener">Leer artículo en MDPI (Open Access)</a><br><strong>PDF gratuito:</strong> <a href="https://www.mdpi.com/1996-1073/12/20/3992/pdf" target="_blank" rel="noopener">Descargar PDF</a></p><p><strong>Uso en el sitio:</strong> función y tipos de choke, regímenes crítico/subcrítico, correlación de caudal de gas y validación de resultados (sección 1, metodología, resultados, tabla 3 y conclusiones). Licencia: Creative Commons Attribution (CC BY).</p></div>
+<div class="callout"><strong>Nota de trazabilidad:</strong> las explicaciones y cifras se han redactado a partir de los apartados indicados en estos tres artículos. Las interpretaciones identificadas como “Interpretación del equipo” son lecturas de los resultados publicados, no resultados experimentales propios. Los SVG son ilustraciones esquemáticas originales del equipo y no se presentan como figuras reproducidas de los artículos.</div>
+</div></section>
+<footer><div class="foot"><div><strong>ControlGas · Proyecto Integrador T4</strong><p>Control y estimación del flujo a través de chokes de cabeza de pozo.</p></div><div><strong>Bibliografía verificable</strong><p>Tres artículos científicos de acceso abierto con DOI, texto completo y PDF gratuito.</p></div></div><div class="wrap" style="text-align:center;margin:10px auto 0;color:#a9c5d8">Equipo T4 · 2026</div></footer>
+</main></body></html>
